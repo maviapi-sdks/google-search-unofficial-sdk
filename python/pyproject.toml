@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-search-unofficial-sdk"
+version = "0.1.0"
+description = "Unofficial Google Search API client"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["google-search", "google-search-api", "unofficial", "sdk", "maviapi"]
+
+[project.urls]
+Homepage = "https://maviapi.com/apis/google"
+Repository = "https://github.com/maviapi-sdks/google-search-unofficial-sdk"
+
+[tool.setuptools]
+packages = ["google_search_sdk"]

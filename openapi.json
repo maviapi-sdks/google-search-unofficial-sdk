@@ -1,0 +1,829 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Google API",
+    "version": "2026-11-24",
+    "description": "Google Search as JSON: ranked web results and news search for any query.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost.\n\nEndpoint reference with live examples: https://maviapi.com/apis/google",
+    "termsOfService": "https://maviapi.com/terms"
+  },
+  "externalDocs": {
+    "description": "API page",
+    "url": "https://maviapi.com/apis/google"
+  },
+  "servers": [
+    {
+      "url": "https://api.maviapi.com/v1/sites/google"
+    }
+  ],
+  "security": [
+    {
+      "maviapiKey": []
+    }
+  ],
+  "paths": {
+    "/news": {
+      "get": {
+        "operationId": "news",
+        "summary": "Initial release",
+        "description": "Google News search: recent articles for a query (headline, source, url, published_at), with a selectable time window. Up to 100 articles per query.\n\nEach successful request uses 10 credits.",
+        "x-credits": 10,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "renewable energy"
+          },
+          {
+            "name": "when",
+            "in": "query",
+            "required": false,
+            "description": "Only articles from the last hour, day, week, month or year. Leave out for any time.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1h",
+                "1d",
+                "7d",
+                "30d",
+                "1y"
+              ]
+            },
+            "example": "1d"
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "description": "Interface language of the results, e.g. en, de, fr, pt-BR",
+            "schema": {
+              "type": "string",
+              "default": "en"
+            },
+            "example": "en"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "description": "Country to search from (two-letter code), e.g. us, gb, de",
+            "schema": {
+              "type": "string",
+              "default": "us"
+            },
+            "example": "us"
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass and repopulate the cache",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows per page of this answer (default 50, max 200). Google returns at most 100 articles per query; narrow it with when.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            },
+            "example": 50
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip within this answer",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "renewable energy"
+                        },
+                        "when": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "1d"
+                        },
+                        "hl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "en"
+                        },
+                        "gl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "us"
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 100
+                        },
+                        "articles": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "position": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "CBMiakFVX3lxTE..."
+                              },
+                              "headline": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Uruguay shows the way on renewable energy"
+                              },
+                              "source": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "National Catholic Reporter"
+                              },
+                              "source_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.ncronline.org"
+                              },
+                              "domain": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "ncronline.org"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://news.google.com/rss/articles/CBMiakFVX3lxTE...?oc=5"
+                              },
+                              "published_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2026-11-17T10:00:00.000Z"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "google:news"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 50
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "operationId": "search",
+        "summary": "Initial release",
+        "description": "Google web search: ranked organic results (title, url, snippet, position) for a query. Up to 30 results per call; use start to page further.\n\nEach successful request uses 25 credits.",
+        "x-credits": 25,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "best hiking boots"
+          },
+          {
+            "name": "num",
+            "in": "query",
+            "required": false,
+            "description": "How many results to return (1 to 30). Google shows about 10 per page, so 20 or 30 reads two or three pages.",
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 30
+            },
+            "example": "10"
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Google result offset: 0 is the first page, 10 the second, and so on. Use data.next_start for the next call.",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300
+            },
+            "example": 0
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "description": "Interface language of the results, e.g. en, de, fr, pt-BR",
+            "schema": {
+              "type": "string",
+              "default": "en"
+            },
+            "example": "en"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "description": "Country to search from (two-letter code), e.g. us, gb, de",
+            "schema": {
+              "type": "string",
+              "default": "us"
+            },
+            "example": "us"
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass and repopulate the cache",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows per page of this answer (default 50, max 200). One call returns at most num (max 30) results; page further with start.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            },
+            "example": 50
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip within this answer",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "best hiking boots"
+                        },
+                        "hl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "en"
+                        },
+                        "gl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "us"
+                        },
+                        "start": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "next_start": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "results": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "position": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1,
+                                "description": "Rank on Google, counting from 1 across pages"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "3f9a1c0d2b7e4a51",
+                                "description": "Stable id of the result (same result, same id across searches)"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Best Hiking Boots of 2026"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://bettertrail.com/outdoor-gear/best-hiking-boots",
+                                "description": "Destination page. When url_resolved is false this is Google's own result link, which opens the page in a browser"
+                              },
+                              "url_resolved": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": true,
+                                "description": "true when url is the destination page itself"
+                              },
+                              "displayed_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://bettertrail.com › outdoor-gear › best-hiking-boots"
+                              },
+                              "domain": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "bettertrail.com"
+                              },
+                              "source": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Better Trail"
+                              },
+                              "snippet": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "One of the best all-around boots we've tested, the Salomon X Ultra 5 Mid GTX delivers..."
+                              },
+                              "date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "12 Aug 2026",
+                                "description": "Date Google shows before the snippet, as displayed"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "google:search"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 50
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "maviapiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Your maviapi API key, sent as `Authorization: Bearer <key>`. Create one at https://maviapi.com/dashboard/keys."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable code, e.g. `rate_limited`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What went wrong, in a sentence."
+          },
+          "retryable": {
+            "type": "boolean",
+            "description": "Whether the same request may succeed later without any change. When true, wait the seconds in `Retry-After` (if sent) first."
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is missing or cannot be used.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "bad_request",
+              "message": "Missing required query parameter: q",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "missing_api_key",
+              "message": "Provide an API key via the Authorization: Bearer <key> header.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "CreditLimitReached": {
+        "description": "The plan's credits for this period are used up.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "credit_limit_reached",
+              "message": "You've used all 1,000 credits in your Free plan for this period. Upgrade your plan for a higher allotment.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "AccountSuspended": {
+        "description": "The account that owns the key is suspended.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "account_banned",
+              "message": "Your account is suspended.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "rate_limited",
+              "message": "Rate limit exceeded for this API key (600 requests a minute).",
+              "retryable": true
+            }
+          }
+        }
+      },
+      "UpstreamFailed": {
+        "description": "The source site could not be read this time. Retrying later usually works.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "scrape_failed",
+              "message": "The upstream source could not be fetched",
+              "retryable": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
