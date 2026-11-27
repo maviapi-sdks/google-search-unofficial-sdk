@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Google API",
-    "version": "2026-11-24",
-    "description": "Google Search as JSON: ranked web results and news search for any query.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost.\n\nEndpoint reference with live examples: https://maviapi.com/apis/google",
+    "version": "2026-11-27",
+    "description": "Google Search as JSON: ranked web results and news search for any query.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/google",
     "termsOfService": "https://maviapi.com/terms"
   },
   "externalDocs": {
@@ -24,17 +24,18 @@
     "/news": {
       "get": {
         "operationId": "news",
-        "summary": "Initial release",
-        "description": "Google News search: recent articles for a query (headline, source, url, published_at), with a selectable time window. Up to 100 articles per query.\n\nEach successful request uses 10 credits.",
-        "x-credits": 10,
+        "summary": "News",
+        "description": "Recent Google News articles for a search query, in Google News' own order (up to 100). Each article has its position, Google News id, headline, source name, source site and domain, the Google News article link, and published_at (UTC, ISO 8601).\n\nEach successful request uses 5 credits.",
+        "x-credits": 5,
         "parameters": [
           {
             "name": "q",
             "in": "query",
-            "required": true,
-            "description": "Search query",
+            "required": false,
+            "description": "search query, e.g. \"renewable energy\"",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "default": "renewable energy"
             },
             "example": "renewable energy"
           },
@@ -42,24 +43,30 @@
             "name": "when",
             "in": "query",
             "required": false,
-            "description": "Only articles from the last hour, day, week, month or year. Leave out for any time.",
+            "description": "only articles from the last hour, day, week, month or year: 1h, 1d, 7d, 30d or 1y; leave out for any time",
             "schema": {
-              "type": "string",
-              "enum": [
-                "1h",
-                "1d",
-                "7d",
-                "30d",
-                "1y"
+              "anyOf": [
+                {
+                  "enum": [
+                    "1h",
+                    "1d",
+                    "7d",
+                    "30d",
+                    "1y"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
               ]
-            },
-            "example": "1d"
+            }
           },
           {
             "name": "hl",
             "in": "query",
             "required": false,
-            "description": "Interface language of the results, e.g. en, de, fr, pt-BR",
+            "description": "interface language of the results, e.g. en, de, fr, pt-BR",
             "schema": {
               "type": "string",
               "default": "en"
@@ -70,7 +77,7 @@
             "name": "gl",
             "in": "query",
             "required": false,
-            "description": "Country to search from (two-letter code), e.g. us, gb, de",
+            "description": "country to search from, two-letter code, e.g. us, gb, de",
             "schema": {
               "type": "string",
               "default": "us"
@@ -78,40 +85,36 @@
             "example": "us"
           },
           {
-            "name": "refresh",
-            "in": "query",
-            "required": false,
-            "description": "Bypass and repopulate the cache",
-            "schema": {
-              "type": "boolean",
-              "default": false
-            },
-            "example": false
-          },
-          {
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows per page of this answer (default 50, max 200). Google returns at most 100 articles per query; narrow it with when.",
+            "description": "Rows in one page, 1 to 200 (default 50).",
             "schema": {
               "type": "integer",
-              "default": 50,
               "minimum": 1,
-              "maximum": 200
-            },
-            "example": 50
+              "maximum": 200,
+              "default": 50
+            }
           },
           {
             "name": "offset",
             "in": "query",
             "required": false,
-            "description": "Rows to skip within this answer",
+            "description": "Rows to skip before the page starts (default 0).",
             "schema": {
               "type": "integer",
-              "default": 0,
-              "minimum": 0
-            },
-            "example": 0
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
           }
         ],
         "responses": {
@@ -135,6 +138,25 @@
                 "schema": {
                   "type": "integer"
                 }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
               }
             },
             "content": {
@@ -143,10 +165,7 @@
                   "type": "object",
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": "object",
                       "properties": {
                         "query": {
                           "type": [
@@ -156,11 +175,8 @@
                           "example": "renewable energy"
                         },
                         "when": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
-                          "example": "1d"
+                          "type": "null",
+                          "example": null
                         },
                         "hl": {
                           "type": [
@@ -203,113 +219,137 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "CBMiakFVX3lxTE..."
+                                "example": "CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw"
                               },
                               "headline": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "Uruguay shows the way on renewable energy"
+                                "example": "AFSIA Awards 2026 Winners Announced: Celebrating Achievements Across Africa's Solar and Storage Sector"
                               },
                               "source": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "National Catholic Reporter"
+                                "example": "Renewables Now"
                               },
                               "source_url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://www.ncronline.org"
+                                "example": "https://renewablesnow.com"
                               },
                               "domain": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "ncronline.org"
+                                "example": "renewablesnow.com"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://news.google.com/rss/articles/CBMiakFVX3lxTE...?oc=5"
+                                "example": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw?oc=5"
                               },
                               "published_at": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-17T10:00:00.000Z"
+                                "example": "2026-11-27T08:52:12.000Z"
                               }
                             }
                           }
-                        }
-                      }
-                    },
-                    "cached": {
-                      "type": [
-                        "boolean",
-                        "null"
-                      ],
-                      "example": false
-                    },
-                    "source": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
-                      "example": "google:news"
-                    },
-                    "pagination": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
-                      "properties": {
-                        "total": {
+                        },
+                        "pagination": {
                           "type": [
-                            "integer",
+                            "object",
                             "null"
                           ],
-                          "example": 10
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 100
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false
+                            },
+                            "next_cursor": {
+                              "type": "null",
+                              "example": null
+                            }
+                          }
                         },
-                        "limit": {
+                        "fetched_at": {
                           "type": [
-                            "integer",
+                            "string",
                             "null"
                           ],
-                          "example": 50
+                          "example": "2026-11-27T10:20:04.256Z"
                         },
-                        "offset": {
+                        "age": {
                           "type": [
                             "integer",
                             "null"
                           ],
                           "example": 0
-                        },
-                        "count": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
-                          "example": 10
-                        },
-                        "has_more": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ],
-                          "example": false
                         }
                       }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
                     }
-                  }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
                 }
               }
             }
@@ -326,6 +366,9 @@
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
           },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
+          },
           "429": {
             "$ref": "#/components/responses/RateLimited"
           },
@@ -338,17 +381,18 @@
     "/search": {
       "get": {
         "operationId": "search",
-        "summary": "Initial release",
-        "description": "Google web search: ranked organic results (title, url, snippet, position) for a query. Up to 30 results per call; use start to page further.\n\nEach successful request uses 25 credits.",
+        "summary": "Search",
+        "description": "Google web search: the ranked organic results for a query, in Google's order (up to 30 per call). Each result has its rank (position, counting from 1 across pages), a stable id, title, destination url (url_resolved tells whether url is the page itself or Google's result link), displayed_url, domain, source (site name), snippet, and the date Google shows before the snippet (as displayed, else null). next_start is the start value of the following call.\n\nEach successful request uses 25 credits.",
         "x-credits": 25,
         "parameters": [
           {
             "name": "q",
             "in": "query",
-            "required": true,
-            "description": "Search query",
+            "required": false,
+            "description": "search query, e.g. \"best hiking boots\"",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "default": "best hiking boots"
             },
             "example": "best hiking boots"
           },
@@ -356,25 +400,21 @@
             "name": "num",
             "in": "query",
             "required": false,
-            "description": "How many results to return (1 to 30). Google shows about 10 per page, so 20 or 30 reads two or three pages.",
+            "description": "how many results to return, 1 to 30; Google shows about 10 per page, so 20 or 30 reads two or three pages",
             "schema": {
               "type": "integer",
-              "default": 10,
-              "minimum": 1,
-              "maximum": 30
+              "default": 10
             },
-            "example": "10"
+            "example": 10
           },
           {
             "name": "start",
             "in": "query",
             "required": false,
-            "description": "Google result offset: 0 is the first page, 10 the second, and so on. Use data.next_start for the next call.",
+            "description": "Google result offset: 0 is the first page, 10 the second, and so on (use next_start from the previous call)",
             "schema": {
               "type": "integer",
-              "default": 0,
-              "minimum": 0,
-              "maximum": 300
+              "default": 0
             },
             "example": 0
           },
@@ -382,7 +422,7 @@
             "name": "hl",
             "in": "query",
             "required": false,
-            "description": "Interface language of the results, e.g. en, de, fr, pt-BR",
+            "description": "interface language of the results, e.g. en, de, fr, pt-BR",
             "schema": {
               "type": "string",
               "default": "en"
@@ -393,7 +433,7 @@
             "name": "gl",
             "in": "query",
             "required": false,
-            "description": "Country to search from (two-letter code), e.g. us, gb, de",
+            "description": "country to search from, two-letter code, e.g. us, gb, de",
             "schema": {
               "type": "string",
               "default": "us"
@@ -401,40 +441,36 @@
             "example": "us"
           },
           {
-            "name": "refresh",
-            "in": "query",
-            "required": false,
-            "description": "Bypass and repopulate the cache",
-            "schema": {
-              "type": "boolean",
-              "default": false
-            },
-            "example": false
-          },
-          {
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows per page of this answer (default 50, max 200). One call returns at most num (max 30) results; page further with start.",
+            "description": "Rows in one page, 1 to 200 (default 50).",
             "schema": {
               "type": "integer",
-              "default": 50,
               "minimum": 1,
-              "maximum": 200
-            },
-            "example": 50
+              "maximum": 200,
+              "default": 50
+            }
           },
           {
             "name": "offset",
             "in": "query",
             "required": false,
-            "description": "Rows to skip within this answer",
+            "description": "Rows to skip before the page starts (default 0).",
             "schema": {
               "type": "integer",
-              "default": 0,
-              "minimum": 0
-            },
-            "example": 0
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
           }
         ],
         "responses": {
@@ -458,6 +494,25 @@
                 "schema": {
                   "type": "integer"
                 }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
               }
             },
             "content": {
@@ -466,10 +521,7 @@
                   "type": "object",
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": "object",
                       "properties": {
                         "query": {
                           "type": [
@@ -504,7 +556,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 10
+                          "example": 9
                         },
                         "next_start": {
                           "type": [
@@ -526,16 +578,14 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 1,
-                                "description": "Rank on Google, counting from 1 across pages"
+                                "example": 1
                               },
                               "id": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "3f9a1c0d2b7e4a51",
-                                "description": "Stable id of the result (same result, same id across searches)"
+                                "example": "a9156317db4e4142"
                               },
                               "title": {
                                 "type": [
@@ -549,16 +599,14 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://bettertrail.com/outdoor-gear/best-hiking-boots",
-                                "description": "Destination page. When url_resolved is false this is Google's own result link, which opens the page in a browser"
+                                "example": "https://bettertrail.com/outdoor-gear/best-hiking-boots"
                               },
                               "url_resolved": {
                                 "type": [
                                   "boolean",
                                   "null"
                                 ],
-                                "example": true,
-                                "description": "true when url is the destination page itself"
+                                "example": true
                               },
                               "displayed_url": {
                                 "type": [
@@ -586,79 +634,102 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "One of the best all-around boots we've tested, the Salomon X Ultra 5 Mid GTX delivers..."
+                                "example": "See the best hiking boots of 2026, field-tested by our team of experts, from top brands like Hoka, Merrell, Salomon, La Sportiva, Keen, ..."
                               },
                               "date": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "12 Aug 2026",
-                                "description": "Date Google shows before the snippet, as displayed"
+                                "example": "4 days ago"
                               }
                             }
                           }
-                        }
-                      }
-                    },
-                    "cached": {
-                      "type": [
-                        "boolean",
-                        "null"
-                      ],
-                      "example": false
-                    },
-                    "source": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
-                      "example": "google:search"
-                    },
-                    "pagination": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
-                      "properties": {
-                        "total": {
+                        },
+                        "pagination": {
                           "type": [
-                            "integer",
+                            "object",
                             "null"
                           ],
-                          "example": 10
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 9
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false
+                            },
+                            "next_cursor": {
+                              "type": "null",
+                              "example": null
+                            }
+                          }
                         },
-                        "limit": {
+                        "fetched_at": {
                           "type": [
-                            "integer",
+                            "string",
                             "null"
                           ],
-                          "example": 50
+                          "example": "2026-11-27T10:20:15.930Z"
                         },
-                        "offset": {
+                        "age": {
                           "type": [
                             "integer",
                             "null"
                           ],
                           "example": 0
-                        },
-                        "count": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
-                          "example": 10
-                        },
-                        "has_more": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ],
-                          "example": false
                         }
                       }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
                     }
-                  }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
                 }
               }
             }
@@ -674,6 +745,9 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
+          },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -691,6 +765,37 @@
         "type": "http",
         "scheme": "bearer",
         "description": "Your maviapi API key, sent as `Authorization: Bearer <key>`. Create one at https://maviapi.com/dashboard/keys."
+      }
+    },
+    "parameters": {
+      "Fields": {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "description": "Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "MaxAge": {
+        "name": "max_age",
+        "in": "query",
+        "required": false,
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        }
       }
     },
     "schemas": {
@@ -715,11 +820,35 @@
             "description": "Whether the same request may succeed later without any change. When true, wait the seconds in `Retry-After` (if sent) first."
           }
         }
+      },
+      "FetchedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time",
+        "description": "When this data was read from the site (ISO 8601, UTC). Also in the x-maviapi-fetched-at header.",
+        "example": "2026-11-25T09:30:00.000Z"
+      },
+      "Age": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Seconds since fetched_at: 0 for a fresh read, more for a stored answer. Also in the Age header.",
+        "example": 0
+      },
+      "NextCursor": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Send as `cursor`, with the same other params, for the next page of the same copy of the list; null on the last page."
       }
     },
     "responses": {
       "BadRequest": {
-        "description": "A parameter is missing or cannot be used.",
+        "description": "A parameter is missing or cannot be used (`bad_request`), or, with the `x-maviapi-strict: 1` request header, a query param the operation does not take was sent (`unknown_param`, with the names in `params`).",
         "content": {
           "application/json": {
             "schema": {
@@ -820,6 +949,21 @@
               "error": "scrape_failed",
               "message": "The upstream source could not be fetched",
               "retryable": true
+            }
+          }
+        }
+      },
+      "CursorExpired": {
+        "description": "The stored copy of the list this cursor walks is gone. Start the list again without cursor.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "cursor_expired",
+              "message": "The copy of the list this cursor walks is gone. Start the list again without cursor.",
+              "retryable": false
             }
           }
         }

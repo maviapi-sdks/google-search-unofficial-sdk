@@ -152,8 +152,8 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /news`](#get-news) | Google News search: recent articles for a query (headline, source, url, published_at), with a selectable time window. | 10 |
-| [`GET /search`](#get-search) | Google web search: ranked organic results (title, url, snippet, position) for a query. | 25 |
+| [`GET /news`](#get-news) | Recent Google News articles for a search query, in Google News' own order (up to 100). | 5 |
+| [`GET /search`](#get-search) | Google web search: the ranked organic results for a query, in Google's order (up to 30 per call). | 25 |
 
 Try each one in the browser on the [Google Search API page](https://maviapi.com/apis/google?utm_source=github&utm_medium=readme&utm_campaign=sdk-google).
 
@@ -167,34 +167,37 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 | Status | Code | Meaning |
 |---|---|---|
-| 400 | `bad_request` | A parameter is missing or cannot be used. |
+| 400 | `bad_request` | A parameter is missing or cannot be used (`bad_request`), or, with the `x-maviapi-strict: 1` request header, a query param the operation does not take was sent (`unknown_param`, with the names in `params`). |
 | 401 | `missing_api_key` | No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`). |
 | 402 | `credit_limit_reached` | The plan's credits for this period are used up. |
 | 403 | `account_banned` | The account that owns the key is suspended. |
+| 410 | `cursor_expired` | The stored copy of the list this cursor walks is gone. Start the list again without cursor. |
 | 429 | `rate_limited` | Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`. |
 | 502 | `scrape_failed` | The source site could not be read this time. Retrying later usually works. |
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-11-24. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /news`
 
-Google News search: recent articles for a query (headline, source, url, published_at), with a selectable time window. Up to 100 articles per query.
+Recent Google News articles for a search query, in Google News' own order (up to 100). Each article has its position, Google News id, headline, source name, source site and domain, the Google News article link, and published_at (UTC, ISO 8601).
 
-Each successful request uses 10 credits.
+Each successful request uses 5 credits.
 
 Methods: `news` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `News` (Go) · `NewsAsync` (C#)
 
 Parameters:
 
-- `q` (string, required): Search query. Example: `renewable energy`.
-- `when` (string, optional): Only articles from the last hour, day, week, month or year. Leave out for any time. One of: `1h`, `1d`, `7d`, `30d`, `1y`. Example: `1d`.
-- `hl` (string, optional): Interface language of the results, e.g. en, de, fr, pt-BR. Example: `en`.
-- `gl` (string, optional): Country to search from (two-letter code), e.g. us, gb, de. Example: `us`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
-- `limit` (integer, optional): Rows per page of this answer (default 50, max 200). Google returns at most 100 articles per query; narrow it with when. Example: `50`.
-- `offset` (integer, optional): Rows to skip within this answer. Example: `0`.
+- `q` (string, optional): search query, e.g. "renewable energy". Example: `renewable energy`.
+- `when` (string, optional): only articles from the last hour, day, week, month or year: 1h, 1d, 7d, 30d or 1y; leave out for any time.
+- `hl` (string, optional): interface language of the results, e.g. en, de, fr, pt-BR. Example: `en`.
+- `gl` (string, optional): country to search from, two-letter code, e.g. us, gb, de. Example: `us`.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -203,32 +206,42 @@ Parameters:
 {
   "data": {
     "query": "renewable energy",
-    "when": "1d",
+    "when": null,
     "hl": "en",
     "gl": "us",
     "count": 100,
     "articles": [
       {
         "position": 1,
-        "id": "CBMiakFVX3lxTE...",
-        "headline": "Uruguay shows the way on renewable energy",
-        "source": "National Catholic Reporter",
-        "source_url": "https://www.ncronline.org",
-        "domain": "ncronline.org",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE...?oc=5",
-        "published_at": "2026-11-17T10:00:00.000Z"
+        "id": "CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw",
+        "headline": "AFSIA Awards 2026 Winners Announced: Celebrating Achievements Across Africa's Solar and Storage Sector",
+        "source": "Renewables Now",
+        "source_url": "https://renewablesnow.com",
+        "domain": "renewablesnow.com",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw?oc=5",
+        "published_at": "2026-11-27T08:52:12.000Z"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 100,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:20:04.256Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "google:news",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 10,
-    "limit": 50,
-    "offset": 0,
-    "count": 10,
-    "has_more": false
-  }
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -236,7 +249,7 @@ Parameters:
 
 ### `GET /search`
 
-Google web search: ranked organic results (title, url, snippet, position) for a query. Up to 30 results per call; use start to page further.
+Google web search: the ranked organic results for a query, in Google's order (up to 30 per call). Each result has its rank (position, counting from 1 across pages), a stable id, title, destination url (url_resolved tells whether url is the page itself or Google's result link), displayed_url, domain, source (site name), snippet, and the date Google shows before the snippet (as displayed, else null). next_start is the start value of the following call.
 
 Each successful request uses 25 credits.
 
@@ -244,14 +257,16 @@ Methods: `search` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Search` (
 
 Parameters:
 
-- `q` (string, required): Search query. Example: `best hiking boots`.
-- `num` (integer, optional): How many results to return (1 to 30). Google shows about 10 per page, so 20 or 30 reads two or three pages. Example: `10`.
-- `start` (integer, optional): Google result offset: 0 is the first page, 10 the second, and so on. Use data.next_start for the next call. Example: `0`.
-- `hl` (string, optional): Interface language of the results, e.g. en, de, fr, pt-BR. Example: `en`.
-- `gl` (string, optional): Country to search from (two-letter code), e.g. us, gb, de. Example: `us`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
-- `limit` (integer, optional): Rows per page of this answer (default 50, max 200). One call returns at most num (max 30) results; page further with start. Example: `50`.
-- `offset` (integer, optional): Rows to skip within this answer. Example: `0`.
+- `q` (string, optional): search query, e.g. "best hiking boots". Example: `best hiking boots`.
+- `num` (integer, optional): how many results to return, 1 to 30; Google shows about 10 per page, so 20 or 30 reads two or three pages. Example: `10`.
+- `start` (integer, optional): Google result offset: 0 is the first page, 10 the second, and so on (use next_start from the previous call). Example: `0`.
+- `hl` (string, optional): interface language of the results, e.g. en, de, fr, pt-BR. Example: `en`.
+- `gl` (string, optional): country to search from, two-letter code, e.g. us, gb, de. Example: `us`.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -263,32 +278,42 @@ Parameters:
     "hl": "en",
     "gl": "us",
     "start": 0,
-    "count": 10,
+    "count": 9,
     "next_start": 10,
     "results": [
       {
         "position": 1,
-        "id": "3f9a1c0d2b7e4a51",
+        "id": "a9156317db4e4142",
         "title": "Best Hiking Boots of 2026",
         "url": "https://bettertrail.com/outdoor-gear/best-hiking-boots",
         "url_resolved": true,
         "displayed_url": "https://bettertrail.com › outdoor-gear › best-hiking-boots",
         "domain": "bettertrail.com",
         "source": "Better Trail",
-        "snippet": "One of the best all-around boots we've tested, the Salomon X Ultra 5 Mid GTX delivers...",
-        "date": "12 Aug 2026"
+        "snippet": "See the best hiking boots of 2026, field-tested by our team of experts, from top brands like Hoka, Merrell, Salomon, La Sportiva, Keen, ...",
+        "date": "4 days ago"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 9,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:20:15.930Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "google:search",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 10,
-    "limit": 50,
-    "offset": 0,
-    "count": 10,
-    "has_more": false
-  }
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -301,7 +326,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-google). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-google) and get an API for it.
 
-Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
+Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
 
 ## License
 

@@ -29,23 +29,28 @@ export class GoogleSearchClient {
   }
 
   /**
-   * Google News search: recent articles for a query (headline, source, url,
-   * published_at), with a selectable time window. Up to 100 articles per query.
+   * Recent Google News articles for a search query, in Google News' own order (up to
+   * 100). Each article has its position, Google News id, headline, source name, source
+   * site and domain, the Google News article link, and published_at (UTC, ISO 8601).
    *
-   * Each successful request uses 10 credits.
+   * Each successful request uses 5 credits.
    */
-  news(params) {
-    return this.request("/news", params, ["q"]);
+  news(params = {}) {
+    return this.request("/news", params, []);
   }
 
   /**
-   * Google web search: ranked organic results (title, url, snippet, position) for a
-   * query. Up to 30 results per call; use start to page further.
+   * Google web search: the ranked organic results for a query, in Google's order (up to
+   * 30 per call). Each result has its rank (position, counting from 1 across pages), a
+   * stable id, title, destination url (url_resolved tells whether url is the page itself
+   * or Google's result link), displayed_url, domain, source (site name), snippet, and
+   * the date Google shows before the snippet (as displayed, else null). next_start is
+   * the start value of the following call.
    *
    * Each successful request uses 25 credits.
    */
-  search(params) {
-    return this.request("/search", params, ["q"]);
+  search(params = {}) {
+    return this.request("/search", params, []);
   }
 
   /** GET one endpoint path. Parameters named in the path go there, the rest in the query. */

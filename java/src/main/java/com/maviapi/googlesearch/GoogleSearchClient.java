@@ -61,47 +61,54 @@ public class GoogleSearchClient {
     }
 
     /**
-     * Google News search: recent articles for a query (headline, source, url,
-     * published_at), with a selectable time window. Up to 100 articles per query.
+     * Recent Google News articles for a search query, in Google News' own order (up to
+     * 100). Each article has its position, Google News id, headline, source name, source
+     * site and domain, the Google News article link, and published_at (UTC, ISO 8601).
      *
-     * Each successful request uses 10 credits.
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   q (string, required): Search query
-     *   when (string): Only articles from the last hour, day, week, month or year. Leave
-     *     out for any time. One of: 1h, 1d, 7d, 30d, 1y
-     *   hl (string): Interface language of the results, e.g. en, de, fr, pt-BR
-     *   gl (string): Country to search from (two-letter code), e.g. us, gb, de
-     *   refresh (boolean): Bypass and repopulate the cache
-     *   limit (integer): Rows per page of this answer (default 50, max 200). Google
-     *     returns at most 100 articles per query; narrow it with when
-     *   offset (integer): Rows to skip within this answer
+     *   q (string): search query, e.g. "renewable energy"
+     *   when (string): only articles from the last hour, day, week, month or year: 1h,
+     *     1d, 7d, 30d or 1y; leave out for any time
+     *   hl (string): interface language of the results, e.g. en, de, fr, pt-BR
+     *   gl (string): country to search from, two-letter code, e.g. us, gb, de
+     *   limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   offset (integer): Rows to skip before the page starts (default 0)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String news(Map<String, Object> params) {
-        return get("/news", params, "q");
+        return get("/news", params);
     }
 
     /**
-     * Google web search: ranked organic results (title, url, snippet, position) for a
-     * query. Up to 30 results per call; use start to page further.
+     * Google web search: the ranked organic results for a query, in Google's order (up to
+     * 30 per call). Each result has its rank (position, counting from 1 across pages), a
+     * stable id, title, destination url (url_resolved tells whether url is the page itself
+     * or Google's result link), displayed_url, domain, source (site name), snippet, and
+     * the date Google shows before the snippet (as displayed, else null). next_start is
+     * the start value of the following call.
      *
      * Each successful request uses 25 credits.
      *
      * Parameters:
-     *   q (string, required): Search query
-     *   num (integer): How many results to return (1 to 30). Google shows about 10 per
+     *   q (string): search query, e.g. "best hiking boots"
+     *   num (integer): how many results to return, 1 to 30; Google shows about 10 per
      *     page, so 20 or 30 reads two or three pages
      *   start (integer): Google result offset: 0 is the first page, 10 the second, and
-     *     so on. Use data.next_start for the next call
-     *   hl (string): Interface language of the results, e.g. en, de, fr, pt-BR
-     *   gl (string): Country to search from (two-letter code), e.g. us, gb, de
-     *   refresh (boolean): Bypass and repopulate the cache
-     *   limit (integer): Rows per page of this answer (default 50, max 200). One call
-     *     returns at most num (max 30) results; page further with start
-     *   offset (integer): Rows to skip within this answer
+     *     so on (use next_start from the previous call)
+     *   hl (string): interface language of the results, e.g. en, de, fr, pt-BR
+     *   gl (string): country to search from, two-letter code, e.g. us, gb, de
+     *   limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   offset (integer): Rows to skip before the page starts (default 0)
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String search(Map<String, Object> params) {
-        return get("/search", params, "q");
+        return get("/search", params);
     }
 
     private static String first(String... values) {
