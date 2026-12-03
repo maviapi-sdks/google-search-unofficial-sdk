@@ -38,9 +38,9 @@ class GoogleSearchClient
     }
 
     /**
-     * Recent Google News articles for a search query, in Google News' own order (up to
-     * 100). Each article has its position, Google News id, headline, source name, source
-     * site and domain, the Google News article link, and published_at (UTC, ISO 8601).
+     * Recent Google News articles for a search query, in Google News' own order.
+     *
+     * Up to 100 articles. published_at is UTC, ISO 8601.
      *
      * Each successful request uses 5 credits.
      *
@@ -64,12 +64,12 @@ class GoogleSearchClient
     }
 
     /**
-     * Google web search: the ranked organic results for a query, in Google's order (up to
-     * 30 per call). Each result has its rank (position, counting from 1 across pages), a
-     * stable id, title, destination url (url_resolved tells whether url is the page itself
-     * or Google's result link), displayed_url, domain, source (site name), snippet, and
-     * the date Google shows before the snippet (as displayed, else null). next_start is
-     * the start value of the following call.
+     * Google web search: the ranked organic results for a query, in Google's order.
+     *
+     * Up to 30 results per call. position counts from 1 across pages. url_resolved tells
+     * whether url is the page itself or Google's result link. The date Google shows before
+     * the snippet is given as displayed, else null. next_start is the start value of the
+     * following call.
      *
      * Each successful request uses 25 credits.
      *
