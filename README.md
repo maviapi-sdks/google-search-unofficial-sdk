@@ -177,7 +177,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-12-03. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /news`
 
@@ -211,25 +211,25 @@ Parameters:
     "when": null,
     "hl": "en",
     "gl": "us",
-    "count": 100,
+    "count": 92,
     "articles": [
       {
         "position": 1,
-        "id": "CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw",
-        "headline": "AFSIA Awards 2026 Winners Announced: Celebrating Achievements Across Africa's Solar and Storage Sector",
-        "source": "Renewables Now",
-        "source_url": "https://renewablesnow.com",
-        "domain": "renewablesnow.com",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw?oc=5",
-        "published_at": "2026-11-27T08:52:12.000Z"
+        "id": "CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc",
+        "headline": "How bipartisan permitting bill could reshape the energy landscape, including data centers",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "source_url": "https://abcnews.com",
+        "domain": "abcnews.com",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc?oc=5",
+        "published_at": "2026-12-02T18:46:35.000Z"
       }
     ],
     "pagination": {
-      "count": 100,
+      "count": 92,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T10:20:04.256Z",
+    "fetched_at": "2026-12-03T07:51:44.460Z",
     "age": 0
   },
   "cached": null,
@@ -295,7 +295,7 @@ Parameters:
         "domain": "bettertrail.com",
         "source": "Better Trail",
         "snippet": "See the best hiking boots of 2026, field-tested by our team of experts, from top brands like Hoka, Merrell, Salomon, La Sportiva, Keen, ...",
-        "date": "4 days ago"
+        "date": "Nov 23, 2026"
       }
     ],
     "pagination": {
@@ -303,7 +303,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T10:20:15.930Z",
+    "fetched_at": "2026-12-03T07:51:50.066Z",
     "age": 0
   },
   "cached": null,

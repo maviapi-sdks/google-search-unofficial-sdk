@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Google API",
-    "version": "2026-12-02",
+    "version": "2026-12-03",
     "description": "Google Search as JSON: ranked web results and news search for any query.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/google",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -197,7 +197,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 100
+                          "example": 92
                         },
                         "articles": {
                           "type": [
@@ -219,49 +219,49 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw"
+                                "example": "CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc"
                               },
                               "headline": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "AFSIA Awards 2026 Winners Announced: Celebrating Achievements Across Africa's Solar and Storage Sector"
+                                "example": "How bipartisan permitting bill could reshape the energy landscape, including data centers"
                               },
                               "source": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "Renewables Now"
+                                "example": "ABC News - Breaking News, Latest News and Videos"
                               },
                               "source_url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://renewablesnow.com"
+                                "example": "https://abcnews.com"
                               },
                               "domain": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "renewablesnow.com"
+                                "example": "abcnews.com"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNkV5eTl5UjhYVzZMNDZQZDFNTjF4eFdUSGtRRDRPeG1VaUZfWVMzOHd0aXN4QkdneFhjTWVYRGpRZmlEQjBtTUEzb012Nm44SkxDR3dxM0VJTU1SYW1XQlVZTlJGbUk0M01qR0lWY002Sll1U2tlRHVQVmplSjlFSFVSS1hVR2I5ZGJDSlVfT3drTmJZbi0tRFZNb1hiTlVKTmUxdUZYY2t1RU92OUxMV1VjRkpjbGFHREZwLWthcVZJdjlEYWFHa0ZLc3pCa0xSSHpJR2Z2bw?oc=5"
+                                "example": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc?oc=5"
                               },
                               "published_at": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T08:52:12.000Z"
+                                "example": "2026-12-02T18:46:35.000Z"
                               }
                             }
                           }
@@ -277,7 +277,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 100
+                              "example": 92
                             },
                             "has_more": {
                               "type": [
@@ -297,7 +297,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T10:20:04.256Z"
+                          "example": "2026-12-03T07:51:44.460Z"
                         },
                         "age": {
                           "type": [
@@ -641,7 +641,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "4 days ago"
+                                "example": "Nov 23, 2026"
                               }
                             }
                           }
@@ -677,7 +677,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T10:20:15.930Z"
+                          "example": "2026-12-03T07:51:50.066Z"
                         },
                         "age": {
                           "type": [
