@@ -67,6 +67,10 @@ public class GoogleSearchClient {
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   q (string): search query, e.g. "renewable energy"
      *   when (string): only articles from the last hour, day, week, month or year: 1h,
@@ -84,8 +88,9 @@ public class GoogleSearchClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String news(Map<String, Object> params) {
         return get("/news", params);
@@ -100,6 +105,10 @@ public class GoogleSearchClient {
      * following call.
      *
      * Each successful request uses 25 credits.
+     *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
      *
      * Parameters:
      *   q (string): search query, e.g. "best hiking boots"
@@ -120,8 +129,9 @@ public class GoogleSearchClient {
      *     for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   max_age (integer): Serve a stored answer only when it was read at most this many
-     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-     *     other value is 400 invalid_max_age
+     *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+     *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+     *     refresh=true. Any other value is 400 invalid_max_age
      */
     public String search(Map<String, Object> params) {
         return get("/search", params);

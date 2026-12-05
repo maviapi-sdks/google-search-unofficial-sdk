@@ -34,6 +34,10 @@ export class GoogleSearchClient {
    * Up to 100 articles. published_at is UTC, ISO 8601.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   news(params = {}) {
     return this.request("/news", params, []);
@@ -48,6 +52,10 @@ export class GoogleSearchClient {
    * following call.
    *
    * Each successful request uses 25 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   search(params = {}) {
     return this.request("/search", params, []);
