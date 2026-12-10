@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Google API",
-    "version": "2026-12-03",
+    "version": "2026-12-10",
     "description": "Google Search as JSON: ranked web results and news search for any query.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/google",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -198,7 +198,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 92
+                          "example": 100
                         },
                         "articles": {
                           "type": [
@@ -220,49 +220,49 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc"
+                                "example": "CBMiW0FVX3lxTE00U09LRFFDQXpDRDNkbkdFTHluUENmb0lwME5iZGVxMkFhMXJBMDdTSUZhLUxESEROZlJYeU9POVgtdUU3UF9lZWhUaTN5SzE0cHFkR05Fd3JiZ0E"
                               },
                               "headline": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "How bipartisan permitting bill could reshape the energy landscape, including data centers"
+                                "example": "Wales drops green power target as part of new energy strategy"
                               },
                               "source": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "ABC News - Breaking News, Latest News and Videos"
+                                "example": "BBC"
                               },
                               "source_url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://abcnews.com"
+                                "example": "https://www.bbc.com"
                               },
                               "domain": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "abcnews.com"
+                                "example": "bbc.com"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc?oc=5"
+                                "example": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00U09LRFFDQXpDRDNkbkdFTHluUENmb0lwME5iZGVxMkFhMXJBMDdTSUZhLUxESEROZlJYeU9POVgtdUU3UF9lZWhUaTN5SzE0cHFkR05Fd3JiZ0E?oc=5"
                               },
                               "published_at": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-12-02T18:46:35.000Z"
+                                "example": "2026-12-08T15:38:14.000Z"
                               }
                             }
                           }
@@ -278,7 +278,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 92
+                              "example": 100
                             },
                             "has_more": {
                               "type": [
@@ -298,7 +298,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-03T07:51:44.460Z"
+                          "example": "2026-12-10T17:38:19.177Z"
                         },
                         "age": {
                           "type": [
@@ -558,7 +558,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 9
+                          "example": 8
                         },
                         "next_start": {
                           "type": [
@@ -659,7 +659,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 9
+                              "example": 8
                             },
                             "has_more": {
                               "type": [
@@ -679,7 +679,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-03T07:51:50.066Z"
+                          "example": "2026-12-10T17:38:24.989Z"
                         },
                         "age": {
                           "type": [

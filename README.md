@@ -177,7 +177,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-12-03. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/google`. API version 2026-12-10. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /news`
 
@@ -213,25 +213,25 @@ Parameters:
     "when": null,
     "hl": "en",
     "gl": "us",
-    "count": 92,
+    "count": 100,
     "articles": [
       {
         "position": 1,
-        "id": "CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc",
-        "headline": "How bipartisan permitting bill could reshape the energy landscape, including data centers",
-        "source": "ABC News - Breaking News, Latest News and Videos",
-        "source_url": "https://abcnews.com",
-        "domain": "abcnews.com",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbFB3LTk5cXZIUmtKSXp1Z2RqQlVhRjhSc1hDYnpOMmY1NEVKbDBldnBQN2pUMEtGbDNMc2szemp4RzVQM2paZkNUSWxtZ1BtaUZCaEVqcHYxczBlZ2dYcTVFVFo3TXFZNGdJTUFocTJpTnpXSHV4WHdPa3g4NnZjRjNzUTNObjVNc0dGLUZfX251MGRXWnlmUmZKckhoeE9vSVRnRWhfbVFQV1NU0gGyAUFVX3lxTE44ZWZ5QXk0ZTI0UzA3UmVPc0FNRzFtNjRpNUJsZS0zUU51RUNKbGN4MTVuZlVSSi1kV0J1YXB0YUxQNDlOV1FUeFZ5TkdrWi13Q2Vtbjl5NVA1RHpuZFVzMWcwQ0VGT1oySUtIdUhGbzZoWWNMMzRjT2JvRmNCTW5HN0dLSUhYbmpGNHFHTHNjZEVRVFk5M1pRb1V1T1piRGhIN2c0Sk1CNjdTN0hoSXdjTWc?oc=5",
-        "published_at": "2026-12-02T18:46:35.000Z"
+        "id": "CBMiW0FVX3lxTE00U09LRFFDQXpDRDNkbkdFTHluUENmb0lwME5iZGVxMkFhMXJBMDdTSUZhLUxESEROZlJYeU9POVgtdUU3UF9lZWhUaTN5SzE0cHFkR05Fd3JiZ0E",
+        "headline": "Wales drops green power target as part of new energy strategy",
+        "source": "BBC",
+        "source_url": "https://www.bbc.com",
+        "domain": "bbc.com",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00U09LRFFDQXpDRDNkbkdFTHluUENmb0lwME5iZGVxMkFhMXJBMDdTSUZhLUxESEROZlJYeU9POVgtdUU3UF9lZWhUaTN5SzE0cHFkR05Fd3JiZ0E?oc=5",
+        "published_at": "2026-12-08T15:38:14.000Z"
       }
     ],
     "pagination": {
-      "count": 92,
+      "count": 100,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-12-03T07:51:44.460Z",
+    "fetched_at": "2026-12-10T17:38:19.177Z",
     "age": 0
   },
   "cached": null,
@@ -286,7 +286,7 @@ Parameters:
     "hl": "en",
     "gl": "us",
     "start": 0,
-    "count": 9,
+    "count": 8,
     "next_start": 10,
     "results": [
       {
@@ -303,11 +303,11 @@ Parameters:
       }
     ],
     "pagination": {
-      "count": 9,
+      "count": 8,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-12-03T07:51:50.066Z",
+    "fetched_at": "2026-12-10T17:38:24.989Z",
     "age": 0
   },
   "cached": null,
@@ -334,7 +334,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-google). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-google) and get an API for it.
 
-Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Amazon Türkiye](https://github.com/maviapi-sdks/amazon-tr-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [Brave Search](https://github.com/maviapi-sdks/search-brave-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Maps](https://github.com/maviapi-sdks/google-maps-unofficial-sdk) · [Hepsiburada](https://github.com/maviapi-sdks/hepsiburada-unofficial-sdk) · [Instagram](https://github.com/maviapi-sdks/instagram-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [Madrid Cultural Agenda](https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk) · [YouTube](https://github.com/maviapi-sdks/youtube-unofficial-sdk)
+Other unofficial SDKs: [A101](https://github.com/maviapi-sdks/a101-unofficial-sdk) · [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Amazon Türkiye](https://github.com/maviapi-sdks/amazon-tr-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [Brave Search](https://github.com/maviapi-sdks/search-brave-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Maps](https://github.com/maviapi-sdks/google-maps-unofficial-sdk) · [Hepsiburada](https://github.com/maviapi-sdks/hepsiburada-unofficial-sdk) · [Instagram](https://github.com/maviapi-sdks/instagram-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [Madrid Cultural Agenda](https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk) · [YouTube](https://github.com/maviapi-sdks/youtube-unofficial-sdk)
 
 ## License
 
